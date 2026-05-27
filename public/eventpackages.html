@@ -1,0 +1,1254 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SurprisePlanner — Event Packages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+  </head>
+  <body class="font-display">
+    <div class="relative flex min-h-screen w-full flex-col">
+
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+          <a class="navbar-brand" href="/index.html">SurprisePlanner</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="/about.html">About Us</a></li>
+              <li class="nav-item"><a class="nav-link active" href="/eventpackages.html">Events</a></li>
+              <li class="nav-item"><a class="nav-link" href="/checkout.html">Checkout</a></li>
+              <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <main class="container py-5 event-packages-page">
+        <!-- Hero / intro -->
+        <header class="mb-5 text-center">
+          <h1 class="mb-3">Event Packages</h1>
+          <p class="text-muted mx-auto" style="max-width:600px;">Choose a complete decoration package or customize it — pick an event visually and filter by popularity, price, or views.</p>
+        </header>
+
+        <div class="row g-4">
+          <!-- Filters -->
+          <aside class="col-lg-3 mb-4">
+            <div class="filters-sidebar p-4 bg-white rounded shadow-sm" style="position:sticky;top:20px;">
+              <h5 class="mb-3">Filters</h5>
+              <div class="mb-3">
+                <label for="searchInput" class="form-label">Search</label>
+                <input id="searchInput" class="form-control" placeholder="Search packages by name or theme" />
+              </div>
+
+              <div class="mb-3">
+                <label for="eventTypeSelect" class="form-label">Event Type</label>
+                <select id="eventTypeSelect" class="form-select" multiple aria-label="Event types">
+                  <option value="birthday">Birthday</option>
+                  <option value="wedding">Wedding</option>
+                  <option value="engagement">Engagement</option>
+                  <option value="anniversary">Anniversary</option>
+                  <option value="proposal">Proposal</option>
+                  <option value="surprise">Surprise Event</option>
+                  <option value="corporate">Corporate</option>
+                  <option value="photoshoot">Photo Shoot</option>
+                  <option value="stage">Stage / Performance</option>
+                  <option value="festival">Festival</option>
+                  <option value="kids-party">Children's Party</option>
+                  <option value="baby-shower">Baby Shower</option>
+                </select>
+                <div class="form-text">Hold Ctrl (or Cmd) and click to select multiple event types.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Price Range (optional)</label>
+                <div class="d-flex gap-2">
+                  <input id="minPrice" type="number" class="form-control" placeholder="Min" />
+                  <input id="maxPrice" type="number" class="form-control" placeholder="Max" />
+                </div>
+                <div class="form-text">Use the filter above for quick budget ranges, or fine-tune here.</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main content: gallery + packages -->
+          <section class="col-lg-9">
+            <!-- Visual event gallery (images from /photos) -->
+            <div class="mb-3 d-flex flex-column flex-md-row justify-content-between align-items-start gap-2">
+              <div>
+                <h6 class="mb-1">Pick an event visually</h6>
+                <small class="text-muted">Filter events or search by name to see matching packages.</small>
+              </div>
+              <div class="d-flex flex-wrap gap-2 align-items-center mt-1 mt-md-0">
+                <label for="eventFilterMode" class="form-label mb-0 me-1">Sort</label>
+                <select id="eventFilterMode" class="form-select form-select-sm w-auto">
+                  <option value="popularity">Based on Popularity</option>
+                  <option value="price">Based on Price Range (Low  High)</option>
+                  <option value="viewed">Based on Most Viewed</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <input id="eventSearch" class="form-control form-control-sm" placeholder="Search event by name (e.g. Wedding, Birthday, Corporate)" />
+            </div>
+            <div id="eventGallery" class="row g-3 mb-5" aria-label="Event gallery" role="list">
+              <!-- JS will populate tiles here -->
+            </div>
+
+            <nav class="mt-4" aria-label="Page navigation">
+              <ul id="pagination" class="pagination justify-content-center"></ul>
+            </nav>
+          </section>
+        </div>
+      </main>
+
+      <!-- Package details modal -->
+      <div class="modal fade" id="pkgModal" tabindex="-1" aria-labelledby="pkgModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 id="pkgModalLabel" class="modal-title">Package details</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div id="pkgModalBody">Loading…</div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <a id="pkgModalBook" href="#" class="btn btn-primary">Book this package</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event type details modal -->
+      <div class="modal fade" id="eventDetailModal" tabindex="-1" aria-labelledby="eventDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 id="eventDetailModalLabel" class="modal-title">Event details</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div id="eventDetailModalBody">Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h6>About SurprisePlanner</h6>
+          <p style="font-size: 0.9rem; color: #9ca3af;">Making every moment magical with unforgettable decorations and celebrations.</p>
+        </div>
+        <div class="footer-section">
+          <h6>Quick Links</h6>
+          <ul style="list-style: none; padding: 0;">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/eventpackages.html">Event Packages</a></li>
+            <li><a href="/custom.html">Custom Events</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h6>Connect With Us</h6>
+          <div class="footer-social">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9.198 21.5h4v-8.01h3.604l.396-3.98h-4V7.5a1 1 0 0 1 1-1h3v-4h-3a4 4 0 0 0-4 4v2.01h-2v3.98h2v8.01Z"></path></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122s-.013 3.056-.06 4.122c-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06s-3.056-.013-4.122-.06c-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12s.013-3.056.06-4.122c.05-1.065.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.902 4.902 0 0 1 5.378 2.53c.637-.248 1.363-.415 2.428-.465C8.944 2.013 9.283 2 12 2Z"></path></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" aria-label="Twitter">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5 0-.28-.03-.56-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copyright">&copy; 2025 SurprisePlanner. All rights reserved. Crafted with ❤️ for unforgettable celebrations.</div>
+    </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Progressive enhancement for event gallery and filters.
+      (function(){
+        const gallery = document.getElementById('eventGallery');
+        const eventTypeSelect = document.getElementById('eventTypeSelect');
+        const packagesGrid = document.getElementById('packagesGrid');
+        const searchInput = document.getElementById('searchInput');
+        const minPrice = document.getElementById('minPrice');
+        const maxPrice = document.getElementById('maxPrice');
+        const eventFilterMode = document.getElementById('eventFilterMode');
+        const eventSearch = document.getElementById('eventSearch');
+
+        let currentPackages = [];
+
+        // Event gallery definitions (id is used for ordering, key maps to filters / details)
+        const eventGalleryData = [
+          { id: 'wedding',             key: 'wedding',             label: 'Marriage / Wedding',          img: '/photos/marriage_chair.jpg' },
+          { id: 'birthday',            key: 'birthday',            label: 'Birthday Party',              img: '/photos/birthday_decoration.jpg' },
+          { id: 'anniversary',         key: 'anniversary',         label: 'Anniversary Celebration',     img: '/photos/anniversary_decoration.jpg' },
+          { id: 'proposal',            key: 'proposal',            label: 'Proposal Event',              img: '/photos/proposal_light_work.jpg' },
+          { id: 'baby-shower',         key: 'baby-shower',         label: 'Baby Shower',                 img: '/photos/Baby Shower.jpeg' },
+          { id: 'corporate-stage',     key: 'stage',               label: 'Corporate / Stage Event',     img: '/photos/Corporate Stage Event.jpg' },
+          { id: 'dj-night',            key: 'dj-night',            label: 'DJ / Music Night',            img: '/photos/DJ Music Night.jpg' },
+          { id: 'theme-party',         key: 'theme-party',         label: 'Theme Party',                 img: '/photos/Theme Party.jpg' },
+          { id: 'product-launch',      key: 'product-launch',      label: 'Product Launch',              img: '/photos/Product Launch.jpg' },
+          { id: 'destination-wedding', key: 'destination-wedding', label: 'Destination Wedding',         img: '/photos/Destination Wedding.jpg' },
+          { id: 'naming-ceremony',     key: 'naming-ceremony',     label: 'Naming Ceremony',             img: '/photos/Naming Ceremony.jpg' },
+          { id: 'graduation-party',    key: 'graduation-party',    label: 'Graduation Party',            img: '/photos/Graduation Party.jpg' },
+          { id: 'pool-party',          key: 'pool-party',          label: 'Pool Party',                  img: '/photos/Pool Party.jpg' },
+          { id: 'award-function',      key: 'award-function',      label: 'Award Function',              img: '/photos/Award Function.avif' },
+          { id: 'corporate-event',     key: 'corporate',           label: 'Corporate Event',             img: '/photos/Corporate Event.jpg' }
+        ];
+
+        // Ranking orders for filters
+        const eventRankings = {
+          popularity: [
+            'wedding','birthday','anniversary','proposal','baby-shower','corporate-stage','dj-night','theme-party','product-launch','destination-wedding','naming-ceremony','graduation-party','pool-party','award-function','corporate-event'
+          ],
+          price: [
+            'birthday','graduation-party','naming-ceremony','baby-shower','anniversary','pool-party','theme-party','proposal','dj-night','award-function','corporate-stage','product-launch','corporate-event','destination-wedding','wedding'
+          ],
+          viewed: [
+            'wedding','birthday','proposal','destination-wedding','dj-night','anniversary','theme-party','corporate-stage','baby-shower','pool-party','product-launch','corporate-event','graduation-party','naming-ceremony','award-function'
+          ]
+        };
+
+        // Static descriptions for each event type (for View Details modal)
+        const eventDetails = {
+          'wedding': {
+            title: 'Marriage / Wedding Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Complete wedding planning from décor to guest management.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Stage Decoration</li>
+                <li>Mandap Setup</li>
+                <li>Flower Arrangements</li>
+                <li>Lighting &amp; Sound</li>
+                <li>Seating Arrangement</li>
+                <li>Entry Decorations</li>
+                <li>Catering Coordination</li>
+                <li>Photography &amp; Videography</li>
+                <li>Bride &amp; Groom Entry Planning</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Classic Wedding</td>
+                    <td>Simple stage, lighting, standard seating</td>
+                    <td>₹1,50,000 – ₹3,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Elegant Wedding</td>
+                    <td>Floral Mandap, themed décor, dance floor, photography</td>
+                    <td>₹4,00,000 – ₹7,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Grand Wedding</td>
+                    <td>LED walls, fog entry, premium seating, premium décor</td>
+                    <td>₹8,00,000 – ₹15,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Royal Wedding</td>
+                    <td>Destination-style wedding, drone shots, royal stage, hospitality</td>
+                    <td>₹18,00,000 – ₹40,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'proposal': {
+            title: 'Proposal Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Romantic, surprise proposal setups at indoor or outdoor locations.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Rose petal pathway</li>
+                <li>Candle decoration</li>
+                <li>Neon “Will You Marry Me” board</li>
+                <li>LED fairy lights</li>
+                <li>Flower arch</li>
+                <li>Music system</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Romantic Start</td>
+                    <td>Candle + flower setup</td>
+                    <td>₹5,000 – ₹10,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Love Spark</td>
+                    <td>LED décor + flower arch</td>
+                    <td>₹12,000 – ₹20,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Moonlight Proposal</td>
+                    <td>Beach or rooftop setup + live music</td>
+                    <td>₹25,000 – ₹40,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Dream Proposal</td>
+                    <td>Full resort décor + photographer</td>
+                    <td>₹50,000 – ₹1,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'anniversary': {
+            title: 'Anniversary Celebration',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Perfect for couples celebrating milestone years.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Romantic room setup</li>
+                <li>Balloon &amp; flower decoration</li>
+                <li>Photo frame decoration</li>
+                <li>Pink or golden theme décor</li>
+                <li>Background music</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Sweet Memory</td>
+                    <td>Simple room décor + balloons</td>
+                    <td>₹4,000 – ₹8,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Romantic Vibes</td>
+                    <td>Floral setup + photo corner</td>
+                    <td>₹10,000 – ₹20,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Golden Love</td>
+                    <td>Theme décor + candle décor</td>
+                    <td>₹25,000 – ₹40,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Eternal Romance</td>
+                    <td>Luxury setup + private dinner + musician</td>
+                    <td>₹50,000 – ₹90,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'stage': {
+            title: 'Corporate / Stage Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Stage events for business seminars, annual functions, or press meets.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Full stage setup</li>
+                <li>LED panels</li>
+                <li>Corporate branding</li>
+                <li>Lighting &amp; sound</li>
+                <li>Presentation support</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Stage Basic</td>
+                    <td>Simple stage + mic</td>
+                    <td>₹25,000 – ₹45,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Pro Stage</td>
+                    <td>LED screen + lights</td>
+                    <td>₹60,000 – ₹1,20,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Signature Stage</td>
+                    <td>Multi-layer stage + branding</td>
+                    <td>₹1,50,000 – ₹3,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Grand Corporate Stage</td>
+                    <td>Designer setup + full AV + drone</td>
+                    <td>₹4,00,000 – ₹8,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'surprise': {
+            title: 'Surprise Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Custom surprise setups for birthdays, proposals, friends or family.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Room or outdoor surprise setup</li>
+                <li>Balloon burst entry</li>
+                <li>Hidden photography</li>
+                <li>Spark machine (venue permitting)</li>
+                <li>Customized gifts coordination</li>
+              </ul>
+              <p class="mt-3 mb-0"><strong>Price Range:</strong> ₹5,000 – ₹80,000 depending on requirements.</p>
+            `
+          },
+          'birthday': {
+            title: 'Birthday Party Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Birthday celebrations for kids, teens, and adults with fully customized themes.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Theme decoration</li>
+                <li>Balloon arch entry</li>
+                <li>Customized name &amp; age board</li>
+                <li>Cake table setup</li>
+                <li>Welcome standee</li>
+                <li>Games setup</li>
+                <li>Sound system / DJ</li>
+                <li>Photography</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Fun Start</td>
+                    <td>Balloon decoration + basic backdrop</td>
+                    <td>₹7,000 – ₹15,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Theme Fun</td>
+                    <td>Customized theme décor + cake table</td>
+                    <td>₹18,000 – ₹30,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Party Blast</td>
+                    <td>LED stage + DJ + premium props</td>
+                    <td>₹35,000 – ₹60,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Royal Birthday</td>
+                    <td>Complete venue décor + LED wall + drone</td>
+                    <td>₹70,000 – ₹1,50,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+'corporate': {
+            title: 'Corporate Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Professional event management for office functions, annual meets, seminars, and conferences.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Stage setup</li>
+                <li>LED screen &amp; AV system</li>
+                <li>Branding &amp; backdrops</li>
+                <li>Lighting &amp; sound</li>
+                <li>Guest registration desk</li>
+                <li>Photography &amp; videography</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Corporate Start</td>
+                    <td>Basic stage + mic + banner setup</td>
+                    <td>₹20,000 – ₹40,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Business Pro</td>
+                    <td>LED screen + themed stage + seating</td>
+                    <td>₹50,000 – ₹1,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Executive Event</td>
+                    <td>Full décor + AV system + photography</td>
+                    <td>₹1,20,000 – ₹2,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Corporate Grand</td>
+                    <td>Large-scale setup + branding + luxury décor</td>
+                    <td>₹3,00,000 – ₹6,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'award-function': {
+            title: 'Award Function',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Perfect for honoring achievements in schools, colleges, or corporates.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Award stage setup</li>
+                <li>Trophy table decoration</li>
+                <li>LED backdrop</li>
+                <li>Red carpet entry</li>
+                <li>Lighting &amp; sound</li>
+                <li>Photography &amp; videography</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Honor Start</td>
+                    <td>Basic stage + banner</td>
+                    <td>₹18,000 – ₹35,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Achievement Night</td>
+                    <td>LED backdrop + lights + trophy area</td>
+                    <td>₹50,000 – ₹1,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Royal Honors</td>
+                    <td>Full décor + host + photography</td>
+                    <td>₹1,20,000 – ₹2,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Grand Felicitation</td>
+                    <td>Luxury theme + red carpet + LED wall + drone</td>
+                    <td>₹3,00,000 – ₹7,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'pool-party': {
+            title: 'Pool Party',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Fun and refreshing poolside event with lighting, floats, and DJ.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Waterproof speakers</li>
+                <li>Pool float décor</li>
+                <li>LED pool lights</li>
+                <li>Balloon decoration</li>
+                <li>DJ setup</li>
+                <li>Refreshment arrangement</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Pool Fun</td>
+                    <td>Basic floats + speakers</td>
+                    <td>₹10,000 – ₹20,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Splash Party</td>
+                    <td>LED lights + themed décor</td>
+                    <td>₹25,000 – ₹40,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Night Splash</td>
+                    <td>DJ + lighting + fog + photo booth</td>
+                    <td>₹50,000 – ₹90,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Luxury Pool Bash</td>
+                    <td>Resort setup + chef + premium décor</td>
+                    <td>₹1,20,000 – ₹2,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'graduation-party': {
+            title: 'Graduation Party',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Celebration event for students after successful graduation.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Theme decoration</li>
+                <li>Photo booth</li>
+                <li>Cake table</li>
+                <li>Graduation props</li>
+                <li>Music system</li>
+                <li>Balloon arch</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Grad Start</td>
+                    <td>Simple décor + balloons</td>
+                    <td>₹6,000 – ₹12,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Grad Celebration</td>
+                    <td>Theme décor + photo props</td>
+                    <td>₹15,000 – ₹25,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Grad Party</td>
+                    <td>DJ + backdrop + special lighting</td>
+                    <td>₹30,000 – ₹60,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Grad Grand</td>
+                    <td>Luxury décor + live music + photography</td>
+                    <td>₹70,000 – ₹1,50,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'naming-ceremony': {
+            title: 'Naming Ceremony',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Traditional celebration for newborn naming functions.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Floral decoration</li>
+                <li>Stage setup</li>
+                <li>Background flex</li>
+                <li>Balloon decoration</li>
+                <li>Photo booth</li>
+                <li>Traditional props</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Baby Blessing</td>
+                    <td>Simple backdrop + decoration</td>
+                    <td>₹8,000 – ₹15,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Little Star</td>
+                    <td>Floral + theme based décor</td>
+                    <td>₹18,000 – ₹30,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Golden Baby</td>
+                    <td>Full theme decoration + lighting</td>
+                    <td>₹40,000 – ₹70,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Royal Naming</td>
+                    <td>Designer stage + premium flowers + photography</td>
+                    <td>₹90,000 – ₹1,80,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'destination-wedding': {
+            title: 'Destination Wedding',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Wedding arranged at premium travel destinations.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Venue booking</li>
+                <li>Travel coordination</li>
+                <li>Theme decoration</li>
+                <li>Stay &amp; hospitality</li>
+                <li>Photography &amp; drone coverage</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Beach Starter</td>
+                    <td>Beach décor + basic setup</td>
+                    <td>₹6,00,000 – ₹10,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Royal Destination</td>
+                    <td>3-day event + theme décor</td>
+                    <td>₹12,00,000 – ₹25,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Luxury Wedding</td>
+                    <td>Premium resort + full coverage</td>
+                    <td>₹30,00,000 – ₹60,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Celebrity Destination Wedding</td>
+                    <td>Ultra luxury + international venue</td>
+                    <td>₹70,00,000 – ₹1 Crore+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'product-launch': {
+            title: 'Product Launch Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Corporate product launch with brand presentation and media setup.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Press conference setup</li>
+                <li>LED screen</li>
+                <li>Brand backdrop</li>
+                <li>Sound &amp; lighting</li>
+                <li>Media coverage</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Launch Start</td>
+                    <td>Banner + mic setup</td>
+                    <td>₹25,000 – ₹50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Brand Launch</td>
+                    <td>LED + décor + lights</td>
+                    <td>₹70,000 – ₹1,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Mega Launch</td>
+                    <td>Stage + hosting + photography</td>
+                    <td>₹2,00,000 – ₹4,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>National Launch</td>
+                    <td>Large venue + media + drone + branding</td>
+                    <td>₹5,00,000 – ₹10,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'theme-party': {
+            title: 'Theme Party',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Custom parties based on themes like Bollywood, Retro, Jungle and more.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Theme stage</li>
+                <li>Props &amp; cutouts</li>
+                <li>Theme lighting</li>
+                <li>Costume suggestions</li>
+                <li>DJ setup</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Theme Lite</td>
+                    <td>Basic theme balloons &amp; props</td>
+                    <td>₹7,000 – ₹15,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Theme Magic</td>
+                    <td>Complete theme decoration</td>
+                    <td>₹20,000 – ₹40,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Theme Blast</td>
+                    <td>Premium props + DJ + lighting</td>
+                    <td>₹50,000 – ₹90,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Grand Theme Party</td>
+                    <td>Luxury theme + live music + photography</td>
+                    <td>₹1,20,000 – ₹2,50,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'baby-shower': {
+            title: 'Baby Shower',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              Celebration event for expecting parents with custom décor and themes.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>Theme decoration</li>
+                <li>Balloon arch</li>
+                <li>Cake table</li>
+                <li>Photo booth</li>
+                <li>Mom-to-be chair</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Mommy Joy</td>
+                    <td>Simple balloon &amp; banner décor</td>
+                    <td>₹6,000 – ₹12,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Baby Bloom</td>
+                    <td>Theme decoration + props</td>
+                    <td>₹15,000 – ₹30,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Royal Shower</td>
+                    <td>Premium décor + cake setup</td>
+                    <td>₹35,000 – ₹60,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Luxury Baby Shower</td>
+                    <td>Designer décor + photoshoot + live music</td>
+                    <td>₹1,00,000 – ₹2,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          },
+          'dj-night': {
+            title: 'DJ / Music Night Event',
+            html: `
+              <p><strong>Event Overview</strong><br>
+              High-energy music events for parties, college fests, and club nights.</p>
+              <h6 class="mt-3">Services Included</h6>
+              <ul>
+                <li>DJ setup</li>
+                <li>LED dance floor</li>
+                <li>Lighting &amp; laser effects</li>
+                <li>Smoke / fog machine</li>
+                <li>Truss &amp; stage setup</li>
+                <li>Crowd lighting</li>
+              </ul>
+              <h6 class="mt-3">Pricing Packages</h6>
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Package Name</th>
+                    <th>Details</th>
+                    <th>Price Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Basic</td>
+                    <td>Music Start</td>
+                    <td>DJ + basic lights</td>
+                    <td>₹15,000 – ₹30,000</td>
+                  </tr>
+                  <tr>
+                    <td>Standard</td>
+                    <td>Party Night</td>
+                    <td>DJ + LED lights + smoke effects</td>
+                    <td>₹35,000 – ₹60,000</td>
+                  </tr>
+                  <tr>
+                    <td>Premium</td>
+                    <td>Ultra Beat</td>
+                    <td>LED dance floor + premium sound system</td>
+                    <td>₹70,000 – ₹1,20,000</td>
+                  </tr>
+                  <tr>
+                    <td>Elite</td>
+                    <td>Concert Level</td>
+                    <td>Full concert setup + laser + sound tower</td>
+                    <td>₹1,50,000 – ₹3,00,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            `
+          }
+        };
+
+        function getFilteredEvents(){
+          let items = [...eventGalleryData];
+          const mode = eventFilterMode ? eventFilterMode.value : 'popularity';
+          const search = (eventSearch && eventSearch.value || '').trim().toLowerCase();
+
+          if (search) {
+            items = items.filter(ev => ev.label.toLowerCase().includes(search));
+          }
+
+          const order = eventRankings[mode] || [];
+          if (order.length) {
+            const indexOf = id => {
+              const i = order.indexOf(id);
+              return i === -1 ? 999 : i;
+            };
+            items.sort((a, b) => indexOf(a.id) - indexOf(b.id));
+          }
+          return items;
+        }
+
+        // Render gallery tiles
+        function renderGallery(){
+          gallery.innerHTML = '';
+          const itemsToRender = getFilteredEvents();
+          itemsToRender.forEach(item => {
+            // Use 3 columns on large screens, 2 on medium, 1 on small for clearer images
+            const col = document.createElement('div'); col.className = 'col-12 col-md-6 col-lg-4';
+            const tile = document.createElement('div'); tile.className = 'event-tile shadow-sm';
+            tile.setAttribute('role','button'); tile.setAttribute('tabindex','0'); tile.setAttribute('data-key', item.key);
+            tile.innerHTML = `
+              <img loading="lazy" src="${item.img}" alt="${item.label} decoration example" />
+              <div class="label d-flex justify-content-between align-items-center gap-2">
+                <span>${item.label}</span>
+                <div class="d-flex gap-1">
+                  ${eventDetails[item.key] ? '<button type="button" class="btn btn-sm btn-light event-view-details">View details</button>' : ''}
+                  <a href="/checkout.html?eventTypes=${encodeURIComponent(item.key)}" class="btn btn-sm btn-primary book-now-event">Book Now</a>
+                </div>
+              </div>
+              <div class="check" aria-hidden="true">✅</div>
+            `;
+
+            const viewBtn = tile.querySelector('.event-view-details');
+            if (viewBtn) {
+              viewBtn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                openEventDetails(item.key);
+              });
+            }
+
+            const bookBtn = tile.querySelector('.book-now-event');
+            if (bookBtn) {
+              bookBtn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+              });
+            }
+
+            // click / keyboard toggle selection
+            tile.addEventListener('click', () => toggleEventTile(tile, item.key));
+            tile.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEventTile(tile, item.key); } });
+            col.appendChild(tile); gallery.appendChild(col);
+          });
+        }
+
+        function toggleEventTile(tile, key){
+          const option = Array.from(eventTypeSelect.options).find(o => o.value === key);
+          if(!option) return;
+          const wasSelected = option.selected;
+          // Support ctrl/cmd for multi-select: if ctrl/cmd not pressed, clear others
+          if(! (window.event && (window.event.ctrlKey || window.event.metaKey) ) ){
+            // If user clicked without modifier, deselect all others
+            Array.from(eventTypeSelect.options).forEach(o => o.selected = false);
+            document.querySelectorAll('.event-tile.selected').forEach(t => t.classList.remove('selected'));
+          }
+          option.selected = !wasSelected;
+          if(option.selected) tile.classList.add('selected'); else tile.classList.remove('selected');
+        }
+
+        // Build query params and fetch packages from server
+        async function fetchPackages(){
+          const selectedTypes = Array.from(eventTypeSelect.selectedOptions).map(o => o.value);
+          const params = new URLSearchParams();
+          if(selectedTypes.length) params.set('eventTypes', selectedTypes.join(','));
+          if(searchInput.value) params.set('q', searchInput.value.trim());
+          const url = '/api/packages' + (params.toString() ? ('?' + params.toString()) : '');
+          try{
+            const res = await fetch(url);
+            if(!res.ok) throw new Error('Failed to fetch packages');
+            const list = await res.json();
+            currentPackages = list || [];
+            renderPackages(currentPackages);
+          }catch(err){
+            packagesGrid.innerHTML = `<div class="col-12"><div class="alert alert-warning"><h6>Browse Our Collections</h6><p class="mb-0">Start exploring decoration packages by selecting event types from the filters on the left. Our curated packages are designed to make your celebrations magical!</p></div></div>`;
+          }
+        }
+
+        function renderPackages(list){
+          packagesGrid.innerHTML = '';
+          if(!list || !list.length){
+            packagesGrid.innerHTML = '<div class="col-12"><div class="alert alert-info">No packages found for the selected filters.</div></div>';
+            return;
+          }
+          list.forEach(pkg => {
+            const col = document.createElement('div'); col.className = 'col-12 col-md-6 col-lg-4';
+            const card = document.createElement('article'); card.className = 'pkg-card bg-white rounded shadow-sm';
+            const imgSrc = (pkg.images && pkg.images.length) ? pkg.images[0] : '/photos/birthday_decoration.jpg';
+            card.innerHTML = `
+              <img src="${imgSrc}" alt="${pkg.title||pkg.name} image" />
+              <div class="body">
+                <h5 class="mb-1">${pkg.title || pkg.name}</h5>
+                <div class="pkg-meta mb-2">${pkg.eventTypes ? pkg.eventTypes.join(', ') : 'All events'} · ${pkg.capacity || 'Varies'} people</div>
+                <p class="mb-2 text-muted">${(pkg.description && pkg.description.substring(0,120)) || 'A beautiful decoration package to make your event memorable.'}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="fs-5 fw-semibold">${pkg.price ? '₹' + pkg.price : 'Contact for price'}</div>
+                  <div>
+                    <button data-id="${pkg._id || ''}" class="btn btn-sm btn-outline-secondary me-2 view-details">Details</button>
+                    <a class="btn btn-sm btn-primary book-now" href="/checkout.html?packageId=${pkg._id || ''}&eventTypes=${encodeURIComponent((pkg.eventTypes||[]).join(','))}">Book</a>
+                  </div>
+                </div>
+              </div>
+            `;
+            // details handler
+            card.querySelector('.view-details').addEventListener('click', () => openDetails(pkg));
+            col.appendChild(card); packagesGrid.appendChild(col);
+          });
+        }
+
+        // Modal details
+        const pkgModal = new bootstrap.Modal(document.getElementById('pkgModal'));
+
+        const eventDetailModalEl = document.getElementById('eventDetailModal');
+        const eventDetailModal = eventDetailModalEl ? new bootstrap.Modal(eventDetailModalEl) : null;
+
+        function openEventDetails(key){
+          if (!eventDetailModal) return;
+          const detail = eventDetails[key];
+          if (!detail) return;
+          const titleEl = document.getElementById('eventDetailModalLabel');
+          const bodyEl = document.getElementById('eventDetailModalBody');
+          if (titleEl) titleEl.textContent = detail.title;
+          if (bodyEl) bodyEl.innerHTML = detail.html;
+          eventDetailModal.show();
+        }
+
+        function openDetails(pkg){
+          const body = document.getElementById('pkgModalBody');
+          body.innerHTML = `
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="${(pkg.images && pkg.images[0]) || '/photos/birthday_decoration.jpg'}" alt="${pkg.title||pkg.name}" class="img-fluid rounded" />
+                ${pkg.images && pkg.images.length>1 ? '<div class="mt-2 d-flex gap-2">' + pkg.images.slice(1,4).map(i=>`<img src="${i}" style="width:64px;height:64px;object-fit:cover;border-radius:.25rem;">`).join('') + '</div>' : ''}
+              </div>
+              <div class="col-md-6">
+                <h4>${pkg.title || pkg.name}</h4>
+                <p class="text-muted">${pkg.eventTypes ? pkg.eventTypes.join(', ') : 'All events'}</p>
+                <p>${pkg.description || 'Full description not available.'}</p>
+                <ul class="text-sm text-muted">
+                  <li>Capacity: ${pkg.capacity || 'Varies'}</li>
+                  <li>Includes: ${pkg.includes ? pkg.includes.join(', ') : 'Decoration, basic setup'}</li>
+                </ul>
+              </div>
+            </div>
+          `;
+          const bookBtn = document.getElementById('pkgModalBook');
+          bookBtn.href = `/checkout.html?packageId=${pkg._id || ''}&eventTypes=${encodeURIComponent((pkg.eventTypes||[]).join(','))}`;
+          pkgModal.show();
+        }
+
+        // Re-render gallery when filter mode or search text changes
+        if (eventFilterMode) {
+          eventFilterMode.addEventListener('change', () => renderGallery());
+        }
+        if (eventSearch) {
+          eventSearch.addEventListener('input', () => renderGallery());
+        }
+
+        // sync select -> tiles and refresh list
+        eventTypeSelect.addEventListener('change', () => {
+          const selected = Array.from(eventTypeSelect.selectedOptions).map(o=>o.value);
+          document.querySelectorAll('.event-tile').forEach(t => {
+            const k = t.getAttribute('data-key');
+            if(selected.includes(k)) t.classList.add('selected'); else t.classList.remove('selected');
+          });
+          fetchPackages();
+        });
+
+        // search on enter
+        searchInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); fetchPackages(); } });
+
+        // initial render
+        renderGallery();
+        // Grab existing querystring (if user navigated with eventTypes preselected)
+        (function preselectFromQuery(){
+          const qs = new URLSearchParams(location.search);
+          if(qs.has('eventTypes')){
+            const types = qs.get('eventTypes').split(',').map(s=>s.trim()).filter(Boolean);
+            Array.from(eventTypeSelect.options).forEach(o => { o.selected = types.includes(o.value); });
+            eventTypeSelect.dispatchEvent(new Event('change'));
+          }
+          // apply other filters if present
+          if(qs.has('q')) searchInput.value = qs.get('q');
+          if(qs.has('minPrice')) minPrice.value = qs.get('minPrice');
+          if(qs.has('maxPrice')) maxPrice.value = qs.get('maxPrice');
+        })();
+
+        // load initial packages
+        fetchPackages();
+
+        // Expose for debugging in console
+        window.surprisePlanner = {
+          fetchPackages, renderGallery, renderPackages
+        };
+      })();
+    </script>
+  </body>
+</html>
